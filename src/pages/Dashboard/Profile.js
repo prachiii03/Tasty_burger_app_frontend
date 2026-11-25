@@ -20,6 +20,7 @@ const Profile = () => {
     } else {
       setLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   const fetchProfile = async () => {
@@ -54,6 +55,7 @@ const Profile = () => {
 
     try {
       const response = await userAPI.updateProfile(profile);
+      void response;
       setMessage('Profile updated successfully!');
     } catch (error) {
       setMessage('Error updating profile');

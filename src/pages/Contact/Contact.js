@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+// eslint-disable-next-line no-unused-vars
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 // Import your breadcrumb component
@@ -349,6 +350,7 @@ const ContactPage = () => {
           {/* Map Section */}
           <div className="map-container">
             <iframe
+              title="Tasty Burger India Location"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.3384374768314!2d-118.3551536!3d34.0634808!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2b92e22bd22d7%3A0x7a3c8f1e5f5e5f5e!2s8721%20M%20Central%20Ave%2C%20Los%20Angeles%2C%20CA%2090036!5e0!3m2!1sen!2sus!4v1234567890"
               allowFullScreen=""
               loading="lazy"

@@ -9,6 +9,7 @@ const PaymentStatus = () => {
   const [retryCount, setRetryCount] = useState(0);
   const [errorMessage, setErrorMessage] = useState('');
   const location = useLocation();
+  // eslint-disable-next-line no-unused-vars
   const navigate = useNavigate();
   
   // Use useContext directly with CartContext
@@ -28,6 +29,7 @@ const PaymentStatus = () => {
       setStatus('error');
       setErrorMessage('No order ID provided');
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orderId]);
 
   const checkPaymentStatus = async () => {

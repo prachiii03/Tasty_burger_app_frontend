@@ -237,8 +237,8 @@ export default function TastyBurgerFooter() {
                 <div className="discount-section text-center">
                   <h2>Enjoy special discounts</h2>
                   <p>
-                    With our large serving get anything you want for breakfast, lunch & brunch. 
-                    Get your meals in no time with our fast delivery services.
+                    Subscribe and get 20% off on your first order. Fast delivery across
+                    Mumbai, Delhi, Bengaluru, Hyderabad, Pune &amp; Chennai!
                   </p>
                   <div className="d-flex flex-column flex-md-row justify-content-center" style={{ maxWidth: '600px', margin: '0 auto' }}>
                     <input
@@ -262,6 +262,7 @@ export default function TastyBurgerFooter() {
         <div className="footer-main">
           <div className="container" style={{ maxWidth: '1200px', margin: '0 auto' }}>
             <div className="row g-4">
+
               {/* Logo & Description */}
               <div className="col-lg-3 col-md-6">
                 <div className="footer-column">
@@ -283,8 +284,9 @@ export default function TastyBurgerFooter() {
                     <h3 className="mb-0">Tasty Burger</h3>
                   </div>
                   <p>
-                    There are many variations of passages of Lorem Ipsum available, 
-                    but the majority
+                    India's favourite gourmet burger brand. Fresh, hand-crafted burgers
+                    made with 100% halal chicken &amp; premium veggie patties — delivered
+                    hot to your doorstep in 30 minutes or less.
                   </p>
                 </div>
               </div>
@@ -294,11 +296,11 @@ export default function TastyBurgerFooter() {
                 <div className="footer-column">
                   <h3>Quick Links</h3>
                   <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#products">Products</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#recipes">Recipes</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/shop">Our Menu</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/blog">Blog &amp; Reviews</a></li>
+                    <li><a href="/contact">Contact Us</a></li>
                   </ul>
                 </div>
               </div>
@@ -307,10 +309,15 @@ export default function TastyBurgerFooter() {
               <div className="col-lg-3 col-md-6">
                 <div className="footer-column">
                   <h3>Address</h3>
-                  <p className="address-text">COLLINS STREET</p>
-                  <p className="address-text">WEST, VICTORIA 8007,</p>
-                  <p className="address-text">UNITED STATES.</p>
-                  <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="map-link">
+                  <p className="address-text">PLOT NO. 47, SECTOR 18,</p>
+                  <p className="address-text">GURUGRAM, HARYANA – 122 015,</p>
+                  <p className="address-text">INDIA.</p>
+                  <a
+                    href="https://maps.google.com/maps?q=Sector+18+Gurugram+Haryana"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="map-link"
+                  >
                     Google Map Location
                   </a>
                 </div>
@@ -320,25 +327,26 @@ export default function TastyBurgerFooter() {
               <div className="col-lg-3 col-md-6">
                 <div className="footer-column">
                   <h3>Contact</h3>
-                  <p>(123) 456-7890</p>
-                  <p>(123) 456-7891</p>
-                  <p>example@company.com</p>
+                  <p>1800-123-4567 (Toll Free)</p>
+                  <p>+91 98765 43210</p>
+                  <p>support@tastyburger.in</p>
                   <div className="social-icons">
-                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+                    <a href="https://facebook.com/tastyburgerindia" target="_blank" rel="noopener noreferrer" className="social-icon">
                       <Facebook size={18} />
                     </a>
-                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+                    <a href="https://twitter.com/tastyburgerindia" target="_blank" rel="noopener noreferrer" className="social-icon">
                       <Twitter size={18} />
                     </a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+                    <a href="https://linkedin.com/company/tastyburgerindia" target="_blank" rel="noopener noreferrer" className="social-icon">
                       <Linkedin size={18} />
                     </a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+                    <a href="https://instagram.com/tastyburgerindia" target="_blank" rel="noopener noreferrer" className="social-icon">
                       <Instagram size={18} />
                     </a>
                   </div>
                 </div>
               </div>
+
             </div>
           </div>
         </div>
@@ -346,7 +354,9 @@ export default function TastyBurgerFooter() {
         {/* Footer Bottom */}
         <div className="footer-bottom">
           <div className="container">
-            <p className="mb-0">@2025 Tasty Burger - All right reserved</p>
+            <p className="mb-0">
+              &copy; {new Date().getFullYear()} Tasty Burger India — All rights reserved
+            </p>
           </div>
         </div>
 

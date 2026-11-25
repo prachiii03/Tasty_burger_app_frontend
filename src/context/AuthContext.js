@@ -37,6 +37,7 @@ export const AuthProvider = ({ children }) => {
       setWishlist([]);
       setAuthToken(null);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   // Load user's wishlist

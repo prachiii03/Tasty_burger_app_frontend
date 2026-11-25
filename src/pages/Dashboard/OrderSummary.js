@@ -17,6 +17,7 @@ const OrderSummary = () => {
     } else {
       setLoading(false);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, user]);
 
   const fetchOrder = async () => {

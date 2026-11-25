@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { userAPI, productsAPI } from '../../api/api';
+import { userAPI } from '../../api/api';
 import { AuthContext } from '../../context/AuthContext';
 import { FaHeart, FaShoppingCart, FaTrash, FaEye } from 'react-icons/fa';
 import { Link } from 'react-router-dom';

@@ -16,6 +16,7 @@ const OrdersList = () => {
     } else {
       setLoading(false);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPage, user]);
 
   // ✅ Auto-refresh orders every 10 seconds to show updated status
@@ -28,6 +29,7 @@ const OrdersList = () => {
     }, 10000); // Every 10 seconds
 
     return () => clearInterval(intervalId);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, currentPage]);
 
   const fetchOrders = async (silent = false) => {
