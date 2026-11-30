@@ -144,15 +144,18 @@ const Checkout = () => {
     setLoading(true);
 
     try {
-      // Prepare order data matching backend structure - FIXED: Use shippingAddress
+      // Prepare order data matching backend structure
       const orderData = {
-        items: cart.map((item) => ({
-          product: item.product?._id || item.product,
-          quantity: item.qty || 1,
-          price: item.product?.price || 0
-        })),
-        totalAmount: parseFloat((getCartTotal() * 1.07).toFixed(2)),
-        shippingDetails: { // This will be mapped to shippingAddress in backend
+        items: cart.map((item) => {
+          const product = item.productDetails || (typeof item.product === 'object' ? item.product : {});
+          return {
+            product: item.product?._id || item.product,
+            quantity: Number(item.quantity || item.qty || 1),
+            price: Number(product.price || item.price || 0)
+          };
+        }),
+        totalAmount: parseFloat(getCartTotal().toFixed(2)),
+        shippingDetails: {
           fullName: formData.fullName.trim(),
           email: formData.email.trim(),
           address: formData.address.trim(),
@@ -437,25 +440,27 @@ const Checkout = () => {
               {/* Cart Items */}
               <div className="mb-3" style={{ maxHeight: '300px', overflowY: 'auto' }}>
                 {cart.map((item, index) => {
-                  const productName = item.product?.name || 'Product';
-                  const productPrice = item.product?.price || 0;
-                  const productImage = item.product?.images?.[0] || item.product?.image;
+                  const product = item.productDetails || (typeof item.product === 'object' ? item.product : {});
+                  const productName = product.name || item.name || 'Gourmet Burger';
+                  const productPrice = Number(product.price || item.price || 0);
+                  const rawImg = product.images?.[0] || product.image || item.image;
+                  const quantity = Number(item.quantity || item.qty || 1);
+                  const productImage = rawImg ? (rawImg.startsWith('http') ? rawImg : `${process.env.REACT_APP_API_URL || 'https://tasty-burger-backend.vercel.app'}${rawImg.startsWith('/uploads') ? '' : '/uploads/'}${rawImg}`) : '/default-burger.jpg';
                   
                   return (
                     <div key={index} className="d-flex align-items-center mb-3 pb-3 border-bottom">
-                      {productImage && (
-                        <img 
-                          src={productImage} 
-                          alt={productName}
-                          className="rounded me-3"
-                          style={{ width: '60px', height: '60px', objectFit: 'cover' }}
-                        />
-                      )}
+                      <img 
+                        src={productImage} 
+                        alt={productName}
+                        className="rounded me-3 shadow-sm"
+                        style={{ width: '55px', height: '55px', objectFit: 'cover' }}
+                        onError={(e) => { e.target.src = '/default-burger.jpg'; }}
+                      />
                       <div className="flex-grow-1">
-                        <h6 className="mb-0">{productName}</h6>
-                        <small className="text-muted">Quantity: {item.qty}</small>
+                        <h6 className="mb-0 fw-bold">{productName}</h6>
+                        <small className="text-muted">Quantity: {quantity}</small>
                       </div>
-                      <span className="fw-bold">${(productPrice * item.qty).toFixed(2)}</span>
+                      <span className="fw-bold text-danger">₹{(productPrice * quantity).toFixed(0)}</span>
                     </div>
                   );
                 })}
@@ -465,20 +470,16 @@ const Checkout = () => {
               <div className="border-top pt-3">
                 <div className="d-flex justify-content-between mb-2">
                   <span>Subtotal:</span>
-                  <span>${getCartTotal().toFixed(2)}</span>
-                </div>
-                <div className="d-flex justify-content-between mb-2">
-                  <span>Tax (7%):</span>
-                  <span>${(getCartTotal() * 0.07).toFixed(2)}</span>
+                  <span>₹{getCartTotal().toFixed(0)}</span>
                 </div>
                 <div className="d-flex justify-content-between mb-2">
                   <span>Delivery:</span>
-                  <span className="text-success">FREE</span>
+                  <span className="text-success fw-bold">FREE</span>
                 </div>
                 <hr />
                 <div className="d-flex justify-content-between fw-bold fs-5">
-                  <span>Total:</span>
-                  <span className="text-primary">${(getCartTotal() * 1.07).toFixed(2)}</span>
+                  <span>Total Amount:</span>
+                  <span className="text-danger fw-bold">₹{getCartTotal().toFixed(0)}</span>
                 </div>
               </div>
 

@@ -410,12 +410,12 @@ function Cards({ id, image, rating, title, paragraph, price, renderRatingIcons }
             </Card.Text>
 
             <div className="d-flex align-items-center justify-content-between mt-auto" >
-              <div className="menu_price" style={{backgroundColor: '#8B2632'}}>
-                <h5 className="mb-0 text-white">${price.toFixed(2)}</h5>
+              <div className="menu_price" style={{backgroundColor: '#8B2632', padding: '6px 12px', borderRadius: '6px'}}>
+                <h5 className="mb-0 text-white">₹{price}</h5>
               </div>
               <button
                 onClick={handleAddToCart}
-                className="btn btn-primary btn-sm d-flex align-items-center" style={{backgroundColor: '#F7941D'}}
+                className="btn btn-primary btn-sm d-flex align-items-center" style={{backgroundColor: '#F7941D', border: 'none'}}
                 disabled={!user}
                 title={!user ? "Please login to add to cart" : "Add to cart"}
               >
