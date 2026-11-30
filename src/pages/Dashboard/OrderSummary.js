@@ -234,7 +234,7 @@ const OrderSummary = () => {
                           <strong>Tax:</strong>
                         </td>
                         <td>
-                          <strong>$0.00</strong>
+                          <strong>₹0.00</strong>
                         </td>
                       </tr>
                       <tr>

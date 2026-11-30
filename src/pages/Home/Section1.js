@@ -27,7 +27,7 @@ const Section1 = () => (
                   <div className="price_badge">
                     <div className="badge_text">
                       <h4 className="h4_xs">Only</h4>
-                      <h4 className="h3_lg">$6.99</h4>
+                      <h4 className="h3_lg">₹149</h4>
                     </div>
                   </div>
                 </div>
@@ -143,7 +143,7 @@ const Section1 = () => (
                           transform: 'translate(-50%, -50%)'
                         }}>
                           <h4 style={{ fontSize: '14px', margin: '0', color: '#2d2d2d' }}>Only</h4>
-                          <h4 style={{ fontSize: '28px', margin: '0', fontWeight: 'bold', color: '#2d2d2d' }}>$6.99</h4>
+                          <h4 style={{ fontSize: '28px', margin: '0', fontWeight: 'bold', color: '#2d2d2d' }}>₹149</h4>
                         </div>
                       </div>
                     </div>

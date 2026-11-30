@@ -809,7 +809,7 @@ function ProductDetail() {
                     </li>
                     <li style={styles.notesItem}>
                       <span style={styles.notesItemBefore}></span>
-                      Shipping cost is $2 (Free from $35)
+                      Shipping cost is ₹49 (Free on orders above ₹499)
                     </li>
                     <li style={styles.notesItem}>
                       <span style={styles.notesItemBefore}></span>
