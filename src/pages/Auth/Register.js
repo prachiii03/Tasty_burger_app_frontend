@@ -2,7 +2,8 @@ import React, { useState, useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 import { toast } from 'react-toastify';
 import { useNavigate, Link } from 'react-router-dom';
-import { Form, Button, Spinner } from 'react-bootstrap';
+import { Form, Button, Spinner, Row, Col } from 'react-bootstrap';
+import BurgerImg from '../../assets/hero/burger-removebg-preview.png';
 
 const Register = () => {
   const [name, setName] = useState('');
@@ -49,180 +50,272 @@ const Register = () => {
   };
 
   return (
-    <div 
-      className="d-flex align-items-center justify-content-center"
-      style={{
-        minHeight: '100vh',
-        background: 'linear-gradient(135deg, #fff5f5 0%, #fff8f0 100%)',
-        paddingTop: '90px',
-        paddingBottom: '50px'
-      }}
-    >
+    <div className="register-screen-wrapper">
       <style>{`
-        .register-card {
-          border: none;
-          border-radius: 24px;
-          background: rgba(255, 255, 255, 0.95);
-          backdrop-filter: blur(10px);
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        .register-screen-wrapper {
+          min-height: 100vh;
+          height: 100vh;
+          overflow: hidden;
+          background: radial-gradient(circle at 85% 80%, #2b0b10 0%, #170407 50%, #0a0103 100%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+          position: relative;
         }
-        .register-input {
+
+        .glow-shape-1 {
+          position: absolute;
+          width: 420px;
+          height: 420px;
+          background: radial-gradient(circle, rgba(227, 24, 55, 0.35) 0%, transparent 70%);
+          border-radius: 50%;
+          bottom: -90px;
+          right: -90px;
+          filter: blur(55px);
+          animation: pulseGlow 6s infinite alternate ease-in-out;
+        }
+        .glow-shape-2 {
+          position: absolute;
+          width: 380px;
+          height: 380px;
+          background: radial-gradient(circle, rgba(247, 148, 29, 0.25) 0%, transparent 70%);
+          border-radius: 50%;
+          top: -70px;
+          left: -70px;
+          filter: blur(55px);
+          animation: pulseGlow 5s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+          0% { transform: scale(0.9); opacity: 0.6; }
+          100% { transform: scale(1.15); opacity: 0.95; }
+        }
+
+        .auth-master-box {
+          background: rgba(255, 255, 255, 0.05);
+          backdrop-filter: blur(25px);
+          -webkit-backdrop-filter: blur(25px);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 28px;
+          width: 100%;
+          max-width: 980px;
+          box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+          overflow: hidden;
+          position: relative;
+          z-index: 2;
+        }
+
+        .floating-auth-burger {
+          animation: burgerFloat 4.5s ease-in-out infinite alternate;
+          filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.65));
+          max-height: 300px;
+          width: auto;
+          transition: transform 0.4s ease;
+        }
+        .floating-auth-burger:hover {
+          transform: scale(1.05) rotate(2deg);
+        }
+
+        @keyframes burgerFloat {
+          0% { transform: translateY(0px) rotate(0deg); }
+          100% { transform: translateY(-16px) rotate(-2deg); }
+        }
+
+        .auth-input-modern {
+          background: rgba(255, 255, 255, 0.08) !important;
+          border: 1px solid rgba(255, 255, 255, 0.18) !important;
+          color: #fff !important;
           border-radius: 12px;
-          padding: 12px 16px;
-          border: 1.5px solid #e2e8f0;
-          font-size: 0.95rem;
-          transition: all 0.2s ease;
+          padding: 10px 14px;
+          font-size: 0.92rem;
+          transition: all 0.25s ease;
         }
-        .register-input:focus {
-          border-color: #E31837;
-          box-shadow: 0 0 0 4px rgba(227, 24, 55, 0.12);
+        .auth-input-modern:focus {
+          border-color: #F7941D !important;
+          background: rgba(255, 255, 255, 0.14) !important;
+          box-shadow: 0 0 0 4px rgba(247, 148, 29, 0.25) !important;
         }
-        .btn-brand {
-          background: linear-gradient(135deg, #E31837 0%, #C3070F 100%);
+        .auth-input-modern::placeholder {
+          color: rgba(255, 255, 255, 0.45) !important;
+        }
+
+        .btn-modern-submit {
+          background: linear-gradient(135deg, #E31837 0%, #F7941D 100%);
           border: none;
-          border-radius: 12px;
-          padding: 12px;
-          font-weight: 700;
+          color: white;
+          font-weight: 800;
           letter-spacing: 0.5px;
-          box-shadow: 0 8px 20px rgba(227, 24, 55, 0.3);
+          padding: 12px;
+          border-radius: 12px;
+          box-shadow: 0 10px 25px rgba(227, 24, 55, 0.45);
           transition: all 0.3s ease;
         }
-        .btn-brand:hover:not(:disabled) {
+        .btn-modern-submit:hover:not(:disabled) {
           transform: translateY(-2px);
-          box-shadow: 0 12px 24px rgba(227, 24, 55, 0.4);
-          background: linear-gradient(135deg, #C3070F 0%, #8B2632 100%);
+          box-shadow: 0 14px 30px rgba(227, 24, 55, 0.65);
+          background: linear-gradient(135deg, #F7941D 0%, #E31837 100%);
+        }
+
+        .side-branding-panel {
+          background: linear-gradient(145deg, rgba(227, 24, 55, 0.2) 0%, rgba(139, 38, 50, 0.35) 100%);
+          border-right: 1px solid rgba(255, 255, 255, 0.08);
+          padding: 35px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
         }
       `}</style>
 
-      <div className="container" style={{ maxWidth: '480px' }}>
-        <div className="card register-card p-4 p-md-5">
-          {/* Logo & Header */}
-          <div className="text-center mb-4">
-            <div 
-              className="d-inline-flex align-items-center justify-content-center text-white fw-bold mb-3 shadow"
-              style={{
-                width: '64px',
-                height: '64px',
-                background: 'linear-gradient(135deg, #F7941D 0%, #E31837 100%)',
-                borderRadius: '18px',
-                fontSize: '26px'
-              }}
-            >
-              🎉
+      <div className="glow-shape-1"></div>
+      <div className="glow-shape-2"></div>
+
+      <div className="auth-master-box">
+        <Row className="g-0 align-items-stretch">
+          {/* Left Visual Burger Showcase */}
+          <Col md={5} className="d-none d-md-flex side-branding-panel">
+            <span className="badge rounded-pill px-3 py-2 text-warning mb-3" style={{ background: 'rgba(247, 148, 29, 0.2)', border: '1px solid rgba(247, 148, 29, 0.4)' }}>
+              🎁 Exclusive 20% OFF
+            </span>
+            <img 
+              src={BurgerImg} 
+              alt="Tasty Burger" 
+              className="img-fluid floating-auth-burger mb-3" 
+            />
+            <h4 className="fw-bold text-white mb-1">Join the Foodie Club</h4>
+            <p className="text-light text-opacity-75 small mb-0" style={{ maxWidth: '280px' }}>
+              Create an account & get flat 20% off on your first order with lightning fast delivery!
+            </p>
+          </Col>
+
+          {/* Right Register Form */}
+          <Col md={7} className="p-4 p-md-5 d-flex flex-column justify-content-center">
+            <div className="mb-3">
+              <span className="badge bg-danger rounded-pill px-3 py-1 mb-2 fw-semibold">
+                Get Started
+              </span>
+              <h2 className="fw-black text-white mb-1">Create an Account</h2>
+              <p className="text-light text-opacity-75 small mb-0">
+                Fill in your details to begin ordering your favourite food
+              </p>
             </div>
-            <h3 className="fw-black text-dark mb-1">Create an Account</h3>
-            <p className="text-muted small">Join Tasty Burger India & enjoy flat 20% off on your 1st order</p>
-          </div>
 
-          {/* Form */}
-          <Form onSubmit={handleSubmit}>
-            <Form.Group className="mb-3">
-              <Form.Label className="small fw-bold text-secondary">FULL NAME</Form.Label>
-              <div className="input-group">
-                <span className="input-group-text bg-light border-end-0" style={{ borderRadius: '12px 0 0 12px' }}>
-                  <i className="bi bi-person text-muted"></i>
-                </span>
-                <Form.Control
-                  type="text"
-                  placeholder="e.g. Rahul Sharma"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="register-input border-start-0"
-                  style={{ borderRadius: '0 12px 12px 0' }}
-                  disabled={isLoading}
-                  required
-                />
-              </div>
-            </Form.Group>
+            <Form onSubmit={handleSubmit}>
+              <Form.Group className="mb-2">
+                <Form.Label className="small fw-bold text-light text-opacity-75 mb-1" style={{ fontSize: '0.78rem' }}>FULL NAME</Form.Label>
+                <div className="input-group">
+                  <span className="input-group-text bg-transparent border-end-0 text-light text-opacity-50" style={{ borderColor: 'rgba(255, 255, 255, 0.18)', borderRadius: '12px 0 0 12px' }}>
+                    <i className="bi bi-person"></i>
+                  </span>
+                  <Form.Control
+                    type="text"
+                    placeholder="e.g. Rahul Sharma"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="auth-input-modern border-start-0"
+                    style={{ borderRadius: '0 12px 12px 0' }}
+                    disabled={isLoading}
+                    required
+                  />
+                </div>
+              </Form.Group>
 
-            <Form.Group className="mb-3">
-              <Form.Label className="small fw-bold text-secondary">EMAIL ADDRESS</Form.Label>
-              <div className="input-group">
-                <span className="input-group-text bg-light border-end-0" style={{ borderRadius: '12px 0 0 12px' }}>
-                  <i className="bi bi-envelope text-muted"></i>
-                </span>
-                <Form.Control
-                  type="email"
-                  placeholder="name@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="register-input border-start-0"
-                  style={{ borderRadius: '0 12px 12px 0' }}
-                  disabled={isLoading}
-                  required
-                />
-              </div>
-            </Form.Group>
+              <Form.Group className="mb-2">
+                <Form.Label className="small fw-bold text-light text-opacity-75 mb-1" style={{ fontSize: '0.78rem' }}>EMAIL ADDRESS</Form.Label>
+                <div className="input-group">
+                  <span className="input-group-text bg-transparent border-end-0 text-light text-opacity-50" style={{ borderColor: 'rgba(255, 255, 255, 0.18)', borderRadius: '12px 0 0 12px' }}>
+                    <i className="bi bi-envelope"></i>
+                  </span>
+                  <Form.Control
+                    type="email"
+                    placeholder="name@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="auth-input-modern border-start-0"
+                    style={{ borderRadius: '0 12px 12px 0' }}
+                    disabled={isLoading}
+                    required
+                  />
+                </div>
+              </Form.Group>
 
-            <Form.Group className="mb-3">
-              <Form.Label className="small fw-bold text-secondary">PASSWORD (MIN 6 CHARACTERS)</Form.Label>
-              <div className="input-group">
-                <span className="input-group-text bg-light border-end-0" style={{ borderRadius: '12px 0 0 12px' }}>
-                  <i className="bi bi-lock text-muted"></i>
-                </span>
-                <Form.Control
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="Choose password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="register-input border-start-0 border-end-0"
-                  disabled={isLoading}
-                  required
-                />
-                <button
-                  type="button"
-                  className="input-group-text bg-light border-start-0"
-                  style={{ borderRadius: '0 12px 12px 0', cursor: 'pointer' }}
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'} text-muted`}></i>
-                </button>
-              </div>
-            </Form.Group>
+              <Row className="g-2 mb-3">
+                <Col sm={6}>
+                  <Form.Group>
+                    <Form.Label className="small fw-bold text-light text-opacity-75 mb-1" style={{ fontSize: '0.78rem' }}>PASSWORD</Form.Label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-transparent border-end-0 text-light text-opacity-50" style={{ borderColor: 'rgba(255, 255, 255, 0.18)', borderRadius: '12px 0 0 12px' }}>
+                        <i className="bi bi-lock"></i>
+                      </span>
+                      <Form.Control
+                        type={showPassword ? 'text' : 'password'}
+                        placeholder="Min 6 chars"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="auth-input-modern border-start-0 border-end-0"
+                        disabled={isLoading}
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="input-group-text bg-transparent border-start-0 text-light text-opacity-50"
+                        style={{ borderColor: 'rgba(255, 255, 255, 0.18)', borderRadius: '0 12px 12px 0', cursor: 'pointer' }}
+                        onClick={() => setShowPassword(!showPassword)}
+                      >
+                        <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                      </button>
+                    </div>
+                  </Form.Group>
+                </Col>
 
-            <Form.Group className="mb-4">
-              <Form.Label className="small fw-bold text-secondary">CONFIRM PASSWORD</Form.Label>
-              <div className="input-group">
-                <span className="input-group-text bg-light border-end-0" style={{ borderRadius: '12px 0 0 12px' }}>
-                  <i className="bi bi-shield-check text-muted"></i>
-                </span>
-                <Form.Control
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="Re-enter password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="register-input border-start-0"
-                  style={{ borderRadius: '0 12px 12px 0' }}
-                  disabled={isLoading}
-                  required
-                />
-              </div>
-            </Form.Group>
+                <Col sm={6}>
+                  <Form.Group>
+                    <Form.Label className="small fw-bold text-light text-opacity-75 mb-1" style={{ fontSize: '0.78rem' }}>CONFIRM</Form.Label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-transparent border-end-0 text-light text-opacity-50" style={{ borderColor: 'rgba(255, 255, 255, 0.18)', borderRadius: '12px 0 0 12px' }}>
+                        <i className="bi bi-shield-check"></i>
+                      </span>
+                      <Form.Control
+                        type={showPassword ? 'text' : 'password'}
+                        placeholder="Repeat password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        className="auth-input-modern border-start-0"
+                        style={{ borderRadius: '0 12px 12px 0' }}
+                        disabled={isLoading}
+                        required
+                      />
+                    </div>
+                  </Form.Group>
+                </Col>
+              </Row>
 
-            <Button
-              type="submit"
-              className="btn-brand w-100 text-white mb-3"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <>
-                  <Spinner animation="border" size="sm" className="me-2" />
-                  Creating Account...
-                </>
-              ) : (
-                'Create Account ➔'
-              )}
-            </Button>
-          </Form>
+              <Button
+                type="submit"
+                className="btn-modern-submit w-100 mb-2"
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <>
+                    <Spinner animation="border" size="sm" className="me-2" />
+                    Creating Account...
+                  </>
+                ) : (
+                  'Create Account ➔'
+                )}
+              </Button>
+            </Form>
 
-          {/* Footer info */}
-          <div className="text-center mt-3 pt-3 border-top">
-            <span className="text-muted small">Already have an account? </span>
-            <Link to="/login" className="text-danger fw-bold text-decoration-none small">
-              Sign In
-            </Link>
-          </div>
-        </div>
+            <div className="text-center pt-2">
+              <span className="text-light text-opacity-75 small">Already have an account? </span>
+              <Link to="/login" className="text-warning fw-bold text-decoration-none small ms-1">
+                Sign In
+              </Link>
+            </div>
+          </Col>
+        </Row>
       </div>
     </div>
   );
